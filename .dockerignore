@@ -1,0 +1,68 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+venv310/
+env/
+ENV/
+.venv
+
+# Data
+data/
+*.zip
+*.tar.gz
+*.7z
+*.rar
+
+# Models weights (большие файлы)
+models/weights/*.pt
+models/weights/*.pth
+*.pt
+*.pth
+
+# Outputs
+outputs/
+logs/
+mlflow/
+*.log
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Docker
+docker/
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp
+temp/
+tmp/
+*.tmp
+
+# Large files
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.tiff
+*.tif

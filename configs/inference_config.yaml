@@ -1,0 +1,26 @@
+inference:
+  batch_size: 1
+  conf_threshold: 0.25
+  nms_threshold: 0.45
+  device: "cuda"
+  image_size: 640
+
+postprocessing:
+  min_area: 100
+  max_boxes: 100
+
+deployment:
+  api_host: "0.0.0.0"
+  api_port: 8000
+  max_upload_size: 100
+  allowed_extensions: [".jpg", ".jpeg", ".png", ".mp4", ".avi"]
+
+monitoring:
+  log_requests: true
+  log_predictions: true
+  save_history: true
+
+performance:
+  use_onnx: false
+  use_tensorrt: false
+  use_openvino: false

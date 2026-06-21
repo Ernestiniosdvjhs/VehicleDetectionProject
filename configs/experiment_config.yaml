@@ -1,0 +1,101 @@
+experiment:
+  name: "vehicle_detection_comparison"
+  version: "1.0.0"
+  description: "Сравнение 5 архитектур для детекции автомобилей"
+
+data:
+  dataset: "COCO 2017"
+  classes: ["Car", "Bus", "Truck", "Motorcycle", "Bicycle"]
+  img_size: 640
+  batch_size: 8
+  num_workers: 4
+  split_ratio:
+    train: 0.7
+    val: 0.15
+    test: 0.15
+
+models:
+  - name: "yolo11n"
+    type: "yolo"
+    weights: "yolo11n.pt"
+    img_size: 640
+    epochs: 50
+    batch_size: 16
+    learning_rate: 0.01
+    optimizer: "SGD"
+    scheduler: "cosine"
+    augmentation: true
+    
+  - name: "yolov8m"
+    type: "yolo"
+    weights: "yolov8m.pt"
+    img_size: 640
+    epochs: 50
+    batch_size: 8
+    learning_rate: 0.01
+    optimizer: "SGD"
+    scheduler: "cosine"
+    augmentation: true
+    
+  - name: "yolov8l"
+    type: "yolo"
+    weights: "yolov8l.pt"
+    img_size: 640
+    epochs: 50
+    batch_size: 6
+    learning_rate: 0.01
+    optimizer: "SGD"
+    scheduler: "cosine"
+    augmentation: true
+    
+  - name: "faster_rcnn"
+    type: "faster_rcnn"
+    weights: "pretrained"
+    img_size: 800
+    epochs: 50
+    batch_size: 4
+    learning_rate: 0.005
+    optimizer: "SGD"
+    scheduler: "step"
+    augmentation: true
+    
+  - name: "detr"
+    type: "detr"
+    weights: "facebook/detr-resnet-50"
+    img_size: 800
+    epochs: 50
+    batch_size: 4
+    learning_rate: 0.0001
+    optimizer: "AdamW"
+    scheduler: "step"
+    augmentation: true
+
+training:
+  use_amp: true
+  early_stopping_patience: 10
+  checkpoint_dir: "checkpoints"
+  log_dir: "logs"
+  save_best_only: true
+
+evaluation:
+  metrics:
+    - "mAP@0.5"
+    - "mAP@0.5:0.95"
+    - "precision"
+    - "recall"
+    - "f1_score"
+  iou_thresholds: [0.5, 0.75]
+  confidence_thresholds: [0.1, 0.25, 0.5, 0.75]
+
+inference:
+  batch_size: 1
+  conf_threshold: 0.25
+  nms_threshold: 0.45
+  device: "cuda"
+
+deployment:
+  api_host: "0.0.0.0"
+  api_port: 8000
+  model_cache_size: 5
+  max_upload_size: 100
+  allowed_extensions: [".jpg", ".jpeg", ".png", ".bmp", ".tiff", ".mp4", ".avi"]
